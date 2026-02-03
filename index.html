@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Babe 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1b0033, #000);
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    color: white;
+}
+
+/* Intro Screen */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    cursor: pointer;
+}
+
+#intro h1 {
+    font-size: 3em;
+    animation: glow 2s infinite alternate;
+}
+
+/* Main Card */
+#main {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 25px;
+    max-width: 720px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 40px rgba(255,0,150,0.5);
+}
+
+h1 {
+    font-size: 3em;
+    animation: glow 2s infinite alternate;
+}
+
+#typing {
+    font-size: 1.2em;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    min-height: 260px;
+}
+
+/* Valentine buttons */
+.buttons {
+    margin-top: 25px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d88;
+    color: white;
+}
+
+#no {
+    background: #555;
+    color: white;
+    position: absolute;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+/* Stars */
+.star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff99cc; }
+    to { text-shadow: 0 0 30px #ff4d88; }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Intro -->
+<div id="intro">
+    <h1>Tap to begin 💫</h1>
+</div>
+
+<!-- Main -->
+<div id="main">
+<div class="card">
+
+<h1>Babe 💖</h1>
+<div id="typing"></div>
+
+<!-- Hidden message -->
+<p id="secret" style="display:none; margin-top:15px;">
+    💕 I love you more than words can ever say 💕
+</p>
+
+<!-- Valentine Question -->
+<div class="buttons">
+    <p style="margin-bottom:10px;">Will you be my Valentine? 🌹</p>
+    <button id="yes" onclick="yesClicked()">Yes 💘</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<!-- Music -->
+<iframe src="https://open.spotify.com/embed/track/0fCQRUbk8LIQTdQYGNtGyv"
+width="100%" height="80" frameborder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+
+<iframe src="https://open.spotify.com/embed/track/7eQl3Yqv35ioqUfveKHitE"
+width="100%" height="80" frameborder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+
+</div>
+</div>
+
+<script>
+/* Start */
+document.getElementById("intro").onclick = () => {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.display = "flex";
+    typeText();
+};
+
+/* Typing text */
+const message = `He will be my always, the love of my life, the one who holds my heart in ways no one else ever could.
+
+Every moment with him feels like a beautiful melody, a song that plays endlessly in my soul.
+
+His laughter lights up my darkest days, and his presence brings me a peace I have never known before.
+
+Through every challenge, every tear, every joy, and every triumph, he is my constant, my anchor, my home.
+
+No matter where life takes us, my love for him will remain unwavering, timeless, and eternal.
+
+I want to live the rest of my life with him.
+
+He is my forever.
+My always.
+My everything. 💕`;
+
+let i = 0;
+function typeText() {
+    if (i < message.length) {
+        typing.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeText, 40);
+    } else {
+        setTimeout(() => secret.style.display = "block", 1500);
+    }
+}
+
+/* Hearts */
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💗";
+    h.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}, 300);
+
+/* Stars */
+for(let i=0;i<120;i++){
+    const s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    document.body.appendChild(s);
+}
+
+/* No button runs */
+const noBtn=document.getElementById("no");
+noBtn.onmouseover=()=>{
+    noBtn.style.left=Math.random()*80+"vw";
+    noBtn.style.top=Math.random()*80+"vh";
+};
+
+/* Yes click */
+function yesClicked(){
+    alert("Yay!! 💍💖 I knew it!");
+}
+</script>
+  const proposalText = `From the moment you walked into my life,
+everything changed.
+
+You became my safe place,
+my greatest joy,
+and the love I never knew I needed.
+
+I don't want a future that doesn't have you in it.
+I want to wake up next to you,
+grow old with you,
+and love you more with every passing day.
+
+So today, with all my heart and all my soul,
+I ask you one thing...
+
+Will you marry me? 💍❤️`;
+
+let p = 0;
+function typeProposal(){
+    if (p < proposalText.length) {
+        document.getElementById("proposal").innerHTML += proposalText.charAt(p);
+        p++;
+        setTimeout(typeProposal, 45);
+    }
+}
+
+</body>
+      </html>
